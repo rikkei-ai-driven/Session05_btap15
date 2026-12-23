@@ -18,13 +18,12 @@
 
 ## Quy tắc ngừng sử dụng phòng
 
-- Không xóa vật lý phòng đã từng có lịch.
-- Không xóa bất kỳ bản ghi lịch nào, kể cả lịch đã hủy.
-- Ngừng phòng bằng cách cập nhật trạng thái và thời điểm ngừng.
-- Không cho ngừng phòng khi còn lịch sắp tới chưa hủy.
-- Phòng đã ngừng không được đặt lịch mới.
-- Phòng đã ngừng vẫn phải tra cứu được lịch sử.
-- Phải hiển thị modal xác nhận trước khi ngừng phòng.
-- Không sử dụng confirm().
-- Backend phải kiểm tra trạng thái phòng.
-- Trả HTTP 409 khi vi phạm quy tắc nghiệp vụ trên.
+- Không xóa phòng vật lý; cập nhật `status = 'inactive'` và `deactivated_at`.
+- Không xóa hoặc thay đổi bản ghi lịch khi ngừng phòng, kể cả lịch đã hủy.
+- Từ chối ngừng phòng nếu còn lịch chưa hủy có thời gian bắt đầu sau thời điểm hiện tại.
+- Quy tắc trên được đánh giá ở backend với múi giờ Việt Nam (UTC+7); không chỉ tin vào nút trên giao diện.
+- Phòng đã ngừng không xuất hiện trong danh sách phòng có thể đặt và không nhận `POST /api/bookings`.
+- Luôn trả HTTP 409 cho hành vi vi phạm (phòng còn lịch sắp tới, phòng đã ngừng hoặc đặt vào phòng đã ngừng).
+- Hiển thị modal xác nhận bằng phần tử `<dialog>`, không dùng `confirm()`.
+- Nút “Ngừng sử dụng” chỉ xuất hiện cho phòng đang hoạt động.
+- Dữ liệu lịch cũ vẫn truy vấn được qua `GET /api/rooms/:id/history`.

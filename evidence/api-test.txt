@@ -1,0 +1,8 @@
+DIRECT_API_DEACTIVATE_SECOND_CALL=409
+BODY={"error":"Phòng đã ngừng sử dụng"}
+
+DIRECT_API_BOOK_INACTIVE_ROOM=409
+BODY={"error":"Phòng đã ngừng sử dụng"}
+
+ROOM_HISTORY=200
+The history endpoint remained accessible after deactivation.
